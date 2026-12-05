@@ -10,7 +10,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
   const heroImageUrl = "/hero-banner.jpg";
   const officialFlyerUrl = "/promo/7th_garden_1112_flyer.jpg";
   const [showFlyerModal, setShowFlyerModal] = useState(false);
-  const isUpcomingEvent = true; // Vol.4 lineup posted — show big date headline
+  const isUpcomingEvent = true; // Vol.5 lineup — show big date headline
 
   return (
     <div className="space-y-6 pb-6 animate-fadeIn max-w-full overflow-hidden">
@@ -38,7 +38,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
           {isUpcomingEvent && (
           <div className="mb-4">
             <span className="block text-5xl sm:text-6xl font-black leading-none tracking-tight bg-gradient-to-b from-white via-pink-100 to-neon-pink bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(236,72,153,0.45)]">
-              11<span className="text-neon-cyan mx-0.5">/</span>12
+              12<span className="text-neon-cyan mx-0.5">/</span>10
             </span>
             <span className="block text-sm font-mono font-bold text-gray-300 tracking-[0.3em] mt-1.5">2026 — THURSDAY</span>
           </div>
@@ -236,7 +236,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-base font-extrabold text-white">{artists.length > 0 ? "PICKUP ARTISTS" : "NEXT EVENT"}</h3>
-            <p className="text-[10px] text-gray-400 font-mono">{artists.length > 0 ? "今夜注目のDJ / VJ / LIVEラインナップ" : "Vol.4 — 11/12 coming next"}</p>
+            <p className="text-[10px] text-gray-400 font-mono">{artists.length > 0 ? "今夜注目のDJ / VJ / LIVEラインナップ" : "Vol.5 — 12/10 coming next"}</p>
           </div>
           <button
             onClick={() => setActiveTab("lineup")}
@@ -255,11 +255,11 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
                   <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-neon-pink/20 text-neon-pink border border-neon-pink/40 inline-block">
                     COMING NEXT
                   </span>
-                  <h4 className="text-base font-black text-white tracking-wider">7th GARDEN Vol.4</h4>
-                  <span className="block text-5xl font-black leading-none bg-gradient-to-b from-white to-neon-pink bg-clip-text text-transparent">11<span className="text-neon-cyan mx-0.5">/</span>12</span>
+                  <h4 className="text-base font-black text-white tracking-wider">7th GARDEN Vol.5</h4>
+                  <span className="block text-5xl font-black leading-none bg-gradient-to-b from-white to-neon-pink bg-clip-text text-transparent">12<span className="text-neon-cyan mx-0.5">/</span>10</span>
                   <p className="text-[11px] font-mono text-gray-300 tracking-[0.2em] mt-1">2026 — THURSDAY @ Compufunk Records &amp; BAR (OSAKA)</p>
                   <p className="text-[11px] text-gray-300 leading-relaxed max-w-xs mx-auto">
-                    Vol.4 のラインナップは準備中。<br />下記アーカイブからVol.3 / Vol.2 の記録を見られます。
+                    KASSIS.「signifiant」Release Party / The Last Party of the Year<br />DJ: 7th DJs（フライヤー掲載基準）。下記アーカイブからVol.4 / Vol.3 の記録を見られます。
                   </p>
                 </div>
               );
@@ -342,7 +342,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-neon-pink animate-pulse" />
                 <span className="text-xs font-bold text-white font-mono">
-                  7th GARDEN Vol.4 (11/12) OFFICIAL POSTER
+                  7th GARDEN Vol.4 (11/12) OFFICIAL POSTER（アーカイブ）
                 </span>
               </div>
               <button
@@ -357,7 +357,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             <div className="flex-1 overflow-y-auto p-2 bg-black flex items-center justify-center">
               <img
                 src={officialFlyerUrl}
-                alt="7th GARDEN Vol.4 11/12 Official Poster"
+                alt="Vol.4 11/12 Official Poster（アーカイブ）"
                 className="w-full h-auto max-h-[75vh] object-contain rounded-xl shadow-2xl"
               />
             </div>
@@ -365,7 +365,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             {/* Modal Footer Actions */}
             <div className="p-3 bg-dark-surface/90 border-t border-dark-border flex items-center justify-between gap-2">
               <span className="text-[10px] font-mono text-gray-400">
-                Vol.4 公式ポスター (2026.11.12 THU)
+                Vol.4 公式ポスター（アーカイブ） (2026.11.12 THU)
               </span>
               <a
                 href={officialFlyerUrl}

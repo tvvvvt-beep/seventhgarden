@@ -3,7 +3,7 @@ import ArtistCard from "../components/ArtistCard";
 import { Clock, Disc, Sparkles, History, Calendar, MapPin, Camera, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { PAST_EVENTS, EVENT_INFO } from "../firebase/mockData";
 
-export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, activeEventTab = "vol_4", setActiveEventTab }) {
+export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, activeEventTab = "vol_5_next", setActiveEventTab }) {
   const [currentEvent, setCurrentEvent] = useState(activeEventTab);
   const [searchQuery, setSearchQuery] = useState("");
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -19,7 +19,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
     }
   };
 
-  const isUpcoming = currentEvent === "vol_4_next";
+  const isUpcoming = currentEvent === "vol_5_next";
   const pastEvent = PAST_EVENTS.find(e => e.id === currentEvent) || null;
   const archivePhotos = pastEvent?.photos || [];
 
@@ -42,7 +42,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
             <span>LINEUP & ARTISTS</span>
           </h2>
           <p className="text-xs text-gray-400 font-mono">
-            {isUpcoming ? "次回 11/12 (THU) 出演アーティスト＆タイムテーブル" : `${pastEvent?.title} アーカイブ`}
+            {isUpcoming ? "次回 12/10 (THU) 出演：DJ 7th DJs" : `${pastEvent?.title} アーカイブ`}
           </p>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
       {/* Event Selection Tabs */}
       <div className={`grid gap-2 p-1.5 bg-dark-surface rounded-2xl border border-dark-border ${PAST_EVENTS.length > 2 ? "grid-cols-2" : PAST_EVENTS.length > 1 ? "grid-cols-3" : "grid-cols-2"}`}>
         <button
-          onClick={() => handleTabChange("vol_4_next")}
+          onClick={() => handleTabChange("vol_5_next")}
           className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-bold transition-all ${
             isUpcoming
               ? "bg-gradient-to-r from-neon-pink/80 to-neon-purple/80 text-white shadow-neon-pink"
@@ -58,7 +58,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Vol.4 (次回 11/12)</span>
+          <span>Vol.5 (次回 12/10)</span>
         </button>
 
         {PAST_EVENTS.map((ev) => (
@@ -130,17 +130,17 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
         </div>
       )}
 
-      {/* Coming Next Banner (Vol.4 lineup TBD) */}
+      {/* Coming Next Banner — Vol.5（フライヤー確定情報） */}
       {isUpcoming && currentArtistsList.length === 0 && (
         <div className="p-5 rounded-2xl bg-gradient-to-br from-pink-950/50 via-dark-card to-purple-950/50 border border-neon-pink/40 text-center space-y-2 shadow-neon-pink">
           <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-neon-pink/20 text-neon-pink border border-neon-pink/40 inline-block">
             COMING NEXT
           </span>
-          <h3 className="text-lg font-black text-white tracking-wider">7th GARDEN Vol.4</h3>
-          <span className="block text-5xl font-black leading-none bg-gradient-to-b from-white to-neon-pink bg-clip-text text-transparent">11<span className="text-neon-cyan mx-0.5">/</span>12</span>
+          <h3 className="text-lg font-black text-white tracking-wider">7th GARDEN Vol.5</h3>
+          <span className="block text-5xl font-black leading-none bg-gradient-to-b from-white to-neon-pink bg-clip-text text-transparent">12<span className="text-neon-cyan mx-0.5">/</span>10</span>
           <p className="text-xs font-mono text-gray-300 tracking-[0.25em] mt-1">2026 — THURSDAY @ Compufunk Records &amp; BAR (OSAKA)</p>
           <p className="text-xs text-gray-300 leading-relaxed max-w-xs mx-auto">
-            ラインナップ・タイムテーブルは準備中です。<br />確定次第このページに反映されます。
+            KASSIS.「signifiant」Release Party / The Last Party of the Year<br />DJ: 7th DJs（フライヤー掲載基準）
           </p>
         </div>
       )}
@@ -168,7 +168,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
       <div className="flex items-center justify-between text-xs font-mono text-gray-400 border-b border-dark-border pb-2">
         <span className="flex items-center gap-1.5 text-neon-cyan font-bold">
           <Clock className="w-3.5 h-3.5 text-neon-pink" />
-          <span>{isUpcoming ? "VOL.4 — 11/12 (THU) / LINEUP: 準備中" : `${pastEvent?.vol} LINEUP (全${(pastEvent?.artists || []).length}組)`}</span>
+          <span>{isUpcoming ? "VOL.5 — 12/10 (THU) / DJ: 7th DJs" : `${pastEvent?.vol} LINEUP (全${(pastEvent?.artists || []).length}組)`}</span>
         </span>
         <span className="bg-dark-surface px-2.5 py-0.5 rounded-full border border-dark-border">{filteredArtists.length} ACTS</span>
       </div>

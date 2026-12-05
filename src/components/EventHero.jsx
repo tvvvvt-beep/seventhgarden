@@ -2,8 +2,10 @@ import React from "react";
 import { Maximize2, Calendar, MapPin, Sparkles } from "lucide-react";
 
 // ============================================================
-// Event Hero — 7th Garden Vol.4 (2026-11-12)
+// Event Hero — 7th Garden Vol.5 (2026-12-10)
 // イベント名を主役にしたアニメーション入りヒーロー。
+// 2026-12-05: Vol.5 rollover（tasks#2 C7433194224）。Vol.5公式ポスター画像未提供のため、
+// キャッチ（KASSIS.「signifiant」Release Party / The Last Party of the Year）をビジュアルアンカーとして描画。
 // 2026-11-09 桜井さん要望：本イベントは追悼企画ではないため故人への言及表示は全面撤去。
 // 「地味」指摘を受け、グローのドリフト・タイトルシマー・rise-in の動きを導入。
 // ============================================================
@@ -13,7 +15,7 @@ export default function EventHero({
   entranceFee = "Charge Free",
   artists = [],
 }) {
-  const officialFlyerUrl = "/promo/7th_garden_1112_flyer.jpg";
+  const archiveFlyerUrl = "/promo/7th_garden_1112_flyer.jpg"; // Vol.4 poster (archived)
 
   return (
     <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-neon-pink/30">
@@ -34,7 +36,7 @@ export default function EventHero({
         <div className="flex justify-center mb-4 animate-riseIn">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neon-cyan/40 bg-neon-cyan/10 text-[10px] sm:text-[11px] font-mono font-black tracking-[0.3em] text-cyan-100 animate-float">
             <Sparkles className="w-3 h-3 text-neon-pink" />
-            7TH GARDEN VOL.4 — OSAKA
+            7TH GARDEN VOL.5 — OSAKA
             <Sparkles className="w-3 h-3 text-neon-pink" />
           </span>
         </div>
@@ -45,26 +47,38 @@ export default function EventHero({
             7th GARDEN
           </h1>
           <p className="text-base sm:text-lg font-mono font-black tracking-[0.5em] text-gray-200 mt-1.5 ml-[0.5em]">
-            VOL.4
+            VOL.5
           </p>
         </div>
 
-        {/* official flyer — visual anchor + real lineup shown */}
+        {/* catch copy — visual anchor for Vol.5 (公式ポスター画像は未提供のためキャッチを主役にする) */}
+        <div
+          className="text-center mt-5 mb-3 px-4 py-4 rounded-2xl bg-black/30 border border-neon-pink/25 shadow-[0_0_30px_rgba(157,78,221,0.25)] animate-riseIn"
+          style={{ animationDelay: "0.2s" }}
+        >
+          <p className="text-lg sm:text-xl font-black text-white leading-snug">
+            KASSIS. <span className="text-neon-cyan">「signifiant」</span> Release Party
+          </p>
+          <p className="text-sm sm:text-base font-bold text-gray-300 mt-1.5">The Last Party of the Year</p>
+          <p className="text-[11px] font-mono text-gray-400 mt-2">DJ: 7th DJs</p>
+        </div>
+
+        {/* Vol.4 official poster — archive thumbnail, opens poster modal */}
         <button
           type="button"
           onClick={() => onOpenModal && onOpenModal()}
-          className="group relative block w-full max-w-[300px] mx-auto mt-5 mb-4 rounded-2xl overflow-hidden border border-white/15 shadow-[0_0_30px_rgba(157,78,221,0.35)] hover:shadow-[0_0_45px_rgba(236,72,153,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98] animate-riseIn"
-          style={{ animationDelay: "0.2s" }}
+          className="group relative block w-full max-w-[240px] mx-auto mb-4 rounded-2xl overflow-hidden border border-white/15 shadow-[0_0_25px_rgba(157,78,221,0.30)] hover:shadow-[0_0_40px_rgba(236,72,153,0.45)] transition-all hover:scale-[1.02] active:scale-[0.98] animate-riseIn"
+          style={{ animationDelay: "0.25s" }}
         >
           <img
-            src={officialFlyerUrl}
-            alt="7th GARDEN Vol.4 公式フライヤー — 出演ラインナップ"
+            src={archiveFlyerUrl}
+            alt="Vol.4 公式フライヤー（アーカイブ）"
             className="w-full h-auto"
-            loading="eager"
+            loading="lazy"
           />
           <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm border border-white/20 text-[10px] font-mono font-bold text-cyan-100 group-hover:border-neon-cyan/60 transition-colors">
             <Maximize2 className="w-3 h-3" />
-            拡大
+            Vol.4アーカイブ
           </span>
         </button>
 
@@ -72,7 +86,7 @@ export default function EventHero({
         <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] sm:text-xs mb-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-bg/80 border border-neon-pink/30 text-white font-bold animate-riseIn" style={{ animationDelay: "0.3s" }}>
             <Calendar className="w-3.5 h-3.5 text-neon-pink" />
-            11/12 (THU) 2026 · 18:00 → 24:00
+            12/10 (THU) 2026 · 18:00 → 24:00
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-bg/80 border border-neon-cyan/30 text-gray-200 font-bold animate-riseIn" style={{ animationDelay: "0.4s" }}>
             <MapPin className="w-3.5 h-3.5 text-neon-cyan" />
