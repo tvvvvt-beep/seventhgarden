@@ -4,8 +4,7 @@ import { Maximize2, Calendar, MapPin, Sparkles } from "lucide-react";
 // ============================================================
 // Event Hero — 7th Garden Vol.5 (2026-12-10)
 // イベント名を主役にしたアニメーション入りヒーロー。
-// 2026-12-05: Vol.5 rollover（tasks#2 C7433194224）。Vol.5公式ポスター画像未提供のため、
-// キャッチ（KASSIS.「signifiant」Release Party / The Last Party of the Year）をビジュアルアンカーとして描画。
+// 2026-12-05: Vol.5 rollover（tasks#2 C7433194224）＋玉ボケメインビジュアル挿入（C7433205346、public/promo/7th_GARDEN_visual_vol5.jpg）。
 // 2026-11-09 桜井さん要望：本イベントは追悼企画ではないため故人への言及表示は全面撤去。
 // 「地味」指摘を受け、グローのドリフト・タイトルシマー・rise-in の動きを導入。
 // ============================================================
@@ -15,6 +14,7 @@ export default function EventHero({
   entranceFee = "Charge Free",
   artists = [],
 }) {
+  const mainVisualUrl = "/promo/7th_GARDEN_visual_vol5.jpg"; // Vol.5 main visual (玉ボケ) — tasks#2 C7433205346
   const archiveFlyerUrl = "/promo/7th_garden_1112_flyer.jpg"; // Vol.4 poster (archived)
 
   return (
@@ -51,7 +51,26 @@ export default function EventHero({
           </p>
         </div>
 
-        {/* catch copy — visual anchor for Vol.5 (公式ポスター画像は未提供のためキャッチを主役にする) */}
+        {/* Vol.5 main visual — 玉ボケ写真（tasks#2 C7433205346）。タップで拡大モーダル */}
+        <button
+          type="button"
+          onClick={() => onOpenModal && onOpenModal("visual")}
+          className="group relative block w-full max-w-[360px] mx-auto mt-4 mb-3 rounded-2xl overflow-hidden border border-neon-cyan/30 shadow-[0_0_35px_rgba(103,232,249,0.28)] hover:shadow-[0_0_50px_rgba(236,72,153,0.45)] transition-all hover:scale-[1.02] active:scale-[0.98] animate-riseIn"
+          style={{ animationDelay: "0.2s" }}
+        >
+          <img
+            src={mainVisualUrl}
+            alt="7th GARDEN Vol.5 メインビジュアル（玉ボケ）"
+            className="w-full h-auto"
+            loading="lazy"
+          />
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm border border-white/20 text-[10px] font-mono font-bold text-cyan-100 group-hover:border-neon-cyan/60 transition-colors">
+            <Maximize2 className="w-3 h-3" />
+            Vol.5 ビジュアル
+          </span>
+        </button>
+
+        {/* catch copy — visual anchor for Vol.5 */}
         <div
           className="text-center mt-5 mb-3 px-4 py-4 rounded-2xl bg-black/30 border border-neon-pink/25 shadow-[0_0_30px_rgba(157,78,221,0.25)] animate-riseIn"
           style={{ animationDelay: "0.2s" }}
@@ -66,7 +85,7 @@ export default function EventHero({
         {/* Vol.4 official poster — archive thumbnail, opens poster modal */}
         <button
           type="button"
-          onClick={() => onOpenModal && onOpenModal()}
+          onClick={() => onOpenModal && onOpenModal("vol4")}
           className="group relative block w-full max-w-[240px] mx-auto mb-4 rounded-2xl overflow-hidden border border-white/15 shadow-[0_0_25px_rgba(157,78,221,0.30)] hover:shadow-[0_0_40px_rgba(236,72,153,0.45)] transition-all hover:scale-[1.02] active:scale-[0.98] animate-riseIn"
           style={{ animationDelay: "0.25s" }}
         >
