@@ -9,10 +9,11 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
   const photoOnlyUrl = "/promo/7th_garden_0917_photo_only.jpg";
   const heroImageUrl = "/hero-banner.jpg";
   const mainVisualUrl = "/promo/7th_GARDEN_visual_vol5.jpg"; // Vol.5 main visual (玉ボケ) — tasks#2 C7433205346
-  const officialFlyerUrl = "/promo/7th_garden_1112_flyer.jpg"; // Vol.4 poster (archived)
+  const officialFlyerUrl = "/promo/7th_garden_1210_flyer.jpg"; // Vol.5 official poster — IG post DgfUBm8TrEF (artwork: sakurai-san @sakuraikeikaku)
+  const archiveFlyerUrl = "/promo/7th_garden_1112_flyer.jpg"; // Vol.4 poster (archived)
   const [showFlyerModal, setShowFlyerModal] = useState(false);
-  const [modalTarget, setModalTarget] = useState("visual"); // "visual" = Vol.5, "vol4" = archived poster
-  const modalUrl = modalTarget === "vol4" ? officialFlyerUrl : mainVisualUrl;
+  const [modalTarget, setModalTarget] = useState("poster"); // "poster" = Vol.5 official, "visual" = 玉ボケ, "vol4" = archived
+  const modalUrl = modalTarget === "poster" ? officialFlyerUrl : modalTarget === "vol4" ? archiveFlyerUrl : mainVisualUrl;
   const isUpcomingEvent = true; // Vol.5 lineup — show big date headline
 
   return (
@@ -20,7 +21,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
       {/* Event Hero — animated */}
       <div className="w-full">
         <EventHero
-          onOpenModal={(target) => { setModalTarget(target || "visual"); setShowFlyerModal(true); }}
+          onOpenModal={(target) => { setModalTarget(target || "poster"); setShowFlyerModal(true); }}
           entranceFee={EVENT_INFO.entranceFee}
           artists={artists}
         />
@@ -345,7 +346,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-neon-pink animate-pulse" />
                 <span className="text-xs font-bold text-white font-mono">
-                  {modalTarget === "vol4" ? "7th GARDEN Vol.4 (11/12) OFFICIAL POSTER（アーカイブ）" : "7th GARDEN Vol.5 OFFICIAL VISUAL"}
+                  {modalTarget === "poster" ? "7th GARDEN Vol.5 OFFICIAL POSTER" : modalTarget === "vol4" ? "7th GARDEN Vol.4 (11/12) OFFICIAL POSTER（アーカイブ）" : "7th GARDEN Vol.5 OFFICIAL VISUAL（玉ボケ）"}
                 </span>
               </div>
               <button
@@ -360,7 +361,7 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             <div className="flex-1 overflow-y-auto p-2 bg-black flex items-center justify-center">
               <img
                 src={modalUrl}
-                alt={modalTarget === "vol4" ? "Vol.4 11/12 Official Poster（アーカイブ）" : "Vol.5 Official Visual（玉ボケ）"}
+                alt={modalTarget === "poster" ? "Vol.5 Official Poster（artwork: sakurai-san）" : modalTarget === "vol4" ? "Vol.4 11/12 Official Poster（アーカイブ）" : "Vol.5 Official Visual（玉ボケ）"}
                 className="w-full h-auto max-h-[75vh] object-contain rounded-xl shadow-2xl"
               />
             </div>
@@ -368,11 +369,11 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             {/* Modal Footer Actions */}
             <div className="p-3 bg-dark-surface/90 border-t border-dark-border flex items-center justify-between gap-2">
               <span className="text-[10px] font-mono text-gray-400">
-                {modalTarget === "vol4" ? "Vol.4 公式ポスター（アーカイブ） (2026.11.12 THU)" : "Vol.5 公式ビジュアル（玉ボケ） (2026.12.10 THU)"}
+                {modalTarget === "poster" ? "Vol.5 公式ポスター（IG投稿・ジャケ art by sakurai-san） (2026.12.10 THU)" : modalTarget === "vol4" ? "Vol.4 公式ポスター（アーカイブ） (2026.11.12 THU)" : "Vol.5 公式ビジュアル（玉ボケ） (2026.12.10 THU)"}
               </span>
               <a
                 href={modalUrl}
-                download={modalTarget === "vol4" ? "7th_GARDEN_0917_Flyer.jpg" : "7th_GARDEN_visual_vol5.jpg"}
+                download={modalTarget === "poster" ? "7th_GARDEN_1210_Flyer.jpg" : modalTarget === "vol4" ? "7th_GARDEN_0917_Flyer.jpg" : "7th_GARDEN_visual_vol5.jpg"}
                 className="bg-gradient-to-r from-neon-pink to-neon-purple text-white font-extrabold text-xs py-2 px-4 rounded-xl flex items-center gap-1.5 shadow-neon-pink transition-all"
               >
                 <Download className="w-3.5 h-3.5" />

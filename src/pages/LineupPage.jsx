@@ -140,7 +140,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
           <span className="block text-5xl font-black leading-none bg-gradient-to-b from-white to-neon-pink bg-clip-text text-transparent">12<span className="text-neon-cyan mx-0.5">/</span>10</span>
           <p className="text-xs font-mono text-gray-300 tracking-[0.25em] mt-1">2026 — THURSDAY @ Compufunk Records &amp; BAR (OSAKA)</p>
           <p className="text-xs text-gray-300 leading-relaxed max-w-xs mx-auto">
-            KASSIS.「signifiant」Release Party / The Last Party of the Year<br />DJ: 7th DJs（フライヤー掲載基準）
+            KASSIS. 「signifiant」Release Party / The Last Party of the Year<br />DJ: 7th DJs（フライヤー掲載基準）<br />ジャケ：sakurai-san（@sakuraikeikaku）／マスタリング：@l.e-m-i・KASSIS.は福井行き
           </p>
         </div>
       )}

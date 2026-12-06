@@ -5,6 +5,7 @@ import { Maximize2, Calendar, MapPin, Sparkles } from "lucide-react";
 // Event Hero — 7th Garden Vol.5 (2026-12-10)
 // イベント名を主役にしたアニメーション入りヒーロー。
 // 2026-12-05: Vol.5 rollover（tasks#2 C7433194224）＋玉ボケメインビジュアル挿入（C7433205346、public/promo/7th_GARDEN_visual_vol5.jpg）。
+// 2026-12-06: IG投稿 DgfUBm8TrEF（sakurai-san artwork）の公式ポスターをメインビジュアル化（public/promo/7th_garden_1210_flyer.jpg）。玉ボケはセカンダリへ。
 // 2026-11-09 桜井さん要望：本イベントは追悼企画ではないため故人への言及表示は全面撤去。
 // 「地味」指摘を受け、グローのドリフト・タイトルシマー・rise-in の動きを導入。
 // ============================================================
@@ -15,6 +16,7 @@ export default function EventHero({
   artists = [],
 }) {
   const mainVisualUrl = "/promo/7th_GARDEN_visual_vol5.jpg"; // Vol.5 main visual (玉ボケ) — tasks#2 C7433205346
+  const posterUrl = "/promo/7th_garden_1210_flyer.jpg"; // Vol.5 official poster — IG post DgfUBm8TrEF (artwork: sakurai-san @sakuraikeikaku)
   const archiveFlyerUrl = "/promo/7th_garden_1112_flyer.jpg"; // Vol.4 poster (archived)
 
   return (
@@ -51,22 +53,22 @@ export default function EventHero({
           </p>
         </div>
 
-        {/* Vol.5 main visual — 玉ボケ写真（tasks#2 C7433205346）。タップで拡大モーダル */}
+        {/* Vol.5 official poster — IG post DgfUBm8TrEF（artwork by sakurai-san）。タップで拡大モーダル */}
         <button
           type="button"
-          onClick={() => onOpenModal && onOpenModal("visual")}
-          className="group relative block w-full max-w-[360px] mx-auto mt-4 mb-3 rounded-2xl overflow-hidden border border-neon-cyan/30 shadow-[0_0_35px_rgba(103,232,249,0.28)] hover:shadow-[0_0_50px_rgba(236,72,153,0.45)] transition-all hover:scale-[1.02] active:scale-[0.98] animate-riseIn"
+          onClick={() => onOpenModal && onOpenModal("poster")}
+          className="group relative block w-full max-w-[360px] mx-auto mt-4 mb-3 rounded-2xl overflow-hidden border border-neon-pink/40 shadow-[0_0_35px_rgba(236,72,153,0.35)] hover:shadow-[0_0_50px_rgba(236,72,153,0.45)] transition-all hover:scale-[1.02] active:scale-[0.98] animate-riseIn"
           style={{ animationDelay: "0.2s" }}
         >
           <img
-            src={mainVisualUrl}
-            alt="7th GARDEN Vol.5 メインビジュアル（玉ボケ）"
+            src={posterUrl}
+            alt="7th GARDEN Vol.5 OFFICIAL POSTER（artwork by sakurai-san）"
             className="w-full h-auto"
             loading="lazy"
           />
-          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm border border-white/20 text-[10px] font-mono font-bold text-cyan-100 group-hover:border-neon-cyan/60 transition-colors">
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm border border-white/20 text-[10px] font-mono font-bold text-pink-100 group-hover:border-neon-pink/60 transition-colors">
             <Maximize2 className="w-3 h-3" />
-            Vol.5 ビジュアル
+            Vol.5 ポスター
           </span>
         </button>
 
