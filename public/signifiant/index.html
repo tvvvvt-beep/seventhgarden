@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASSIS.「signifiant」 — 7th GARDEN</title>
+<style>
+  body{margin:0;background:#0b0f14;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+  .card{max-width:420px;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;box-shadow:0 0 40px rgba(236,72,153,.15)}
+  h1{font-size:1.35rem;margin:0 0 4px;background:linear-gradient(90deg,#fff,#f9a8d4,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.15em;color:#67e8f9;margin-bottom:18px}
+  .jacket{width:100%;border-radius:16px;margin-bottom:16px;display:none}
+  .credits{font-size:.85rem;line-height:1.7;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px;margin-bottom:16px}
+  input{width:100%;box-sizing:border-box;background:#11151b;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:1rem;color:#fff;letter-spacing:.1em}
+  button{width:100%;margin-top:10px;background:linear-gradient(90deg,#ec4899,#8b5cf6);border:0;border-radius:12px;padding:12px;font-size:.9rem;font-weight:700;color:#fff;cursor:pointer}
+  .msg{margin-top:12px;font-size:.8rem;min-height:1.2em}
+  .msg.err{color:#f87171}.msg.ok{color:#34d399}
+  .dl{display:none;margin-top:12px}
+  .dl a{display:block;text-align:center;background:#11151b;border:1px solid #ec4899;border-radius:12px;padding:12px;color:#f9a8d4;text-decoration:none;font-weight:700}
+  audio{width:100%;margin-top:12px;display:none}
+  .foot{margin-top:18px;font-size:.7rem;color:#6b7280;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>KASSIS.「signifiant」</h1>
+  <div class="sub">7TH GARDEN — DOWNLOAD FOR POSTCARD HOLDERS</div>
+  <img class="jacket" id="jacket" src="/signifiant/jacket.jpg" alt="signifiant jacket" onerror="this.style.display='none'">
+  <div class="credits">
+    KASSIS.「signifiant」<br>
+    <span id="tracklist">（曲目・クレジットは音源確定後に掲載）</span>
+  </div>
+  <input id="code" placeholder="葉書のダウンロードコードを入力" autocomplete="off">
+  <button id="go">検証してダウンロード</button>
+  <div class="msg" id="msg"></div>
+  <div class="dl"><a id="dl" href="#">ダウンロード (mp3)</a></div>
+  <audio id="player" controls></audio>
+  <div class="foot">7th GARDEN Vol.5 — 2026.12.10 (THU) Compufunk Records &amp; BAR SPACE</div>
+</div>
+<script>
+const msg = document.getElementById("msg");
+async function verify(code) {
+  msg.className = "msg"; msg.textContent = "検証中…";
+  let r;
+  try { r = await fetch("/api/sg", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})}); }
+  catch(e){ msg.className="msg err"; msg.textContent="接続エラー"; return; }
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok || !j.ok) { msg.className="msg err"; msg.textContent=j.error||"コードが一致しません"; return; }
+  msg.className="msg ok"; msg.textContent="コード確認済み";
+  const url = "/api/sg?code=" + encodeURIComponent(code);
+  document.getElementById("dl").href = url;
+  document.getElementById("dl").parentElement.style.display = "block";
+  const p = document.getElementById("player"); p.src = url; p.style.display = "block";
+  p.play().catch(()=>{});
+  document.getElementById("jacket").style.display = "block";
+}
+const pre = new URLSearchParams(location.search).get("c");
+if (pre) { document.getElementById("code").value = pre; verify(pre); }
+document.getElementById("go").addEventListener("click", () => verify(document.getElementById("code").value));
+</script>
+</body>
+</html>

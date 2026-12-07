@@ -52,6 +52,14 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             {EVENT_INFO.description}
           </p>
 
+          {/* signifiant download link — gated: renders only when releaseReady (rights cleared) */}
+          {EVENT_INFO.releaseReady && EVENT_INFO.releasePageUrl && (
+            <a href={EVENT_INFO.releasePageUrl} className="block mb-5 bg-dark-bg/90 border border-neon-pink/50 rounded-2xl p-3 text-center text-xs font-bold text-neon-pink shadow-sm">
+              <Download className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />
+              KASSIS.「signifiant」 ダウンロード（葉書購入者向け）
+            </a>
+          )}
+
           {/* Event Quick Info Grid */}
           <div className="grid grid-cols-2 gap-2 text-left text-xs font-mono mb-5">
             <div className="bg-dark-bg/90 backdrop-blur-md border border-dark-border p-3 rounded-2xl flex items-center gap-2.5 shadow-sm">

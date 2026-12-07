@@ -8,7 +8,9 @@ export const EVENT_INFO = {
   credit: "DJ: 7th DJs",
   description: "フリーなバイブスと、ディープな音。そこに現れるクールな庭、7th GARDEN。レジデントが育んだこの「庭」に新たに加わるゲストや、初期ダムタイプを手がける toru yamanaka がコアを稼働させる。DJとギャラリーの境界なく、誰もが等しく、ただそこに佇める庭へ。\nキャッチ：KASSIS. \u300Csignifiant\u300D Release Party / The Last Party of the Year\nKASSIS. は福井行き。ジャケ：sakurai-san（@sakuraikeikaku）／マスタリング：@l.e-m-i。いつも通りみんな自由にスタンスで — タイミングあえば遊びに来てください🏝️",
   entranceFee: "Charge Free",
-  hashtag: "#7thGarden #CompuFunk #Vol5 #KASSIS"
+  hashtag: "#7thGarden #CompuFunk #Vol5 #KASSIS",
+  releasePageUrl: "/signifiant/",   // tasks#2 C7469066583 — 葉書QRの飛び先（rewritesより public/signifiant/ が優先）
+  releaseReady: false               // KASSIS. 権利確認完了まで true にしない（UIリンク非表示）
 };
 
 export const INITIAL_ARTISTS = [];
