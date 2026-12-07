@@ -5,7 +5,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const AUDIO = path.join(here, "assets", "signifiant.mp3");
 
 function loadCodes() {
   try {
@@ -35,12 +34,14 @@ export default async function handler(req, res) {
     res.status(403).json({ ok: false, error: "invalid code" });
     return;
   }
+  const fmt = String(req.query.fmt || "mp3").toLowerCase() === "wav" ? "wav" : "mp3";
+  const AUDIO = path.join(here, "assets", `signifiant.${fmt}`);
   if (!fs.existsSync(AUDIO)) {
     res.status(503).json({ ok: false, error: "音源はまだ公開されていません（権利確認待ち）" });
     return;
   }
   const data = fs.readFileSync(AUDIO);
-  res.setHeader("Content-Type", "audio/mpeg");
-  res.setHeader("Content-Disposition", 'attachment; filename="KASSIS-signifiant.mp3"');
+  res.setHeader("Content-Type", fmt === "wav" ? "audio/wav" : "audio/mpeg");
+  res.setHeader("Content-Disposition", `attachment; filename="KASSIS-signifiant.${fmt}"`);
   res.send(data);
 }
