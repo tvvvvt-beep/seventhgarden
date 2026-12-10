@@ -45,7 +45,7 @@ export const INITIAL_ARTISTS = [
   },
   {
     id: "v5_artist_3",
-    name: "Keep Afloat",
+    name: "Keep Afloat（tsutsu_minn）",
     roleLabel: "DJ",
     genre: "DJ SET",
     stage: "MAIN STAGE",
