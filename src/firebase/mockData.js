@@ -11,7 +11,8 @@ export const EVENT_INFO = {
   hashtag: "#7thGarden #CompuFunk #Vol5 #KASSIS",
   timetableNote: "※タイムテーブルは目安です。当日の流れにより調整される場合があります。",
   releasePageUrl: "/signifiant/",   // tasks#2 C7469066583 — 葉書QRの飛び先（rewritesより public/signifiant/ が優先）
-  releaseReady: false               // KASSIS. 権利確認完了まで true にしない（UIリンク非表示）
+  bandcampUrl: "https://moksajp.bandcamp.com/album/signifiant", // tasks#2 C7583977413 — 12/10 Bandcamp公開、ホームリンクの飛び先
+  releaseReady: true                // tasks#2 C7583977413 — Bandcamp公開（権利確認完了）により true
 };
 
 export const INITIAL_ARTISTS = [

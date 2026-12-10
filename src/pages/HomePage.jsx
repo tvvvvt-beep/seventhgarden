@@ -52,11 +52,11 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             {EVENT_INFO.description}
           </p>
 
-          {/* signifiant download link — gated: renders only when releaseReady (rights cleared) */}
-          {EVENT_INFO.releaseReady && EVENT_INFO.releasePageUrl && (
-            <a href={EVENT_INFO.releasePageUrl} className="block mb-5 bg-dark-bg/90 border border-neon-pink/50 rounded-2xl p-3 text-center text-xs font-bold text-neon-pink shadow-sm">
-              <Download className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />
-              KASSIS.「signifiant」 ダウンロード（葉書購入者向け）
+          {/* signifiant link — gated: renders only when releaseReady (rights cleared). Bandcamp公開後、飛び先はBandcamp（tasks#2 C7583977413） */}
+          {EVENT_INFO.releaseReady && (EVENT_INFO.bandcampUrl || EVENT_INFO.releasePageUrl) && (
+            <a href={EVENT_INFO.bandcampUrl || EVENT_INFO.releasePageUrl} target="_blank" rel="noopener noreferrer" className="block mb-5 bg-dark-bg/90 border border-neon-pink/50 rounded-2xl p-3 text-center text-xs font-bold text-neon-pink shadow-sm">
+              <ArrowUpRight className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />
+              KASSIS.「signifiant」試聴・購入（Bandcamp）
             </a>
           )}
 
