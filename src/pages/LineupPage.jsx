@@ -42,7 +42,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
             <span>LINEUP & ARTISTS</span>
           </h2>
           <p className="text-xs text-gray-400 font-mono">
-            {isUpcoming ? "次回 12/10 (THU) 出演：DJ 7th DJs" : `${pastEvent?.title} アーカイブ`}
+            {isUpcoming ? "今夜 12/10 (THU) タイムテーブル & ラインナップ" : `${pastEvent?.title} アーカイブ`}
           </p>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Vol.5 (次回 12/10)</span>
+          <span>Vol.5 (12/10 今夜)</span>
         </button>
 
         {PAST_EVENTS.map((ev) => (
@@ -168,13 +168,24 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
       <div className="flex items-center justify-between text-xs font-mono text-gray-400 border-b border-dark-border pb-2">
         <span className="flex items-center gap-1.5 text-neon-cyan font-bold">
           <Clock className="w-3.5 h-3.5 text-neon-pink" />
-          <span>{isUpcoming ? "VOL.5 — 12/10 (THU) / DJ: 7th DJs" : `${pastEvent?.vol} LINEUP (全${(pastEvent?.artists || []).length}組)`}</span>
+          <span>{isUpcoming ? "VOL.5 TIMETABLE — 12/10 (THU)" : `${pastEvent?.vol} LINEUP (全${(pastEvent?.artists || []).length}組)`}</span>
         </span>
         <span className="bg-dark-surface px-2.5 py-0.5 rounded-full border border-dark-border">{filteredArtists.length} ACTS</span>
       </div>
 
       {/* Artist Cards List */}
       <div className="space-y-4">
+        {isUpcoming && !searchQuery && currentArtistsList.length > 0 && (
+          <div className="p-3.5 rounded-2xl bg-dark-card/50 border border-dashed border-neon-cyan/40 flex items-center justify-between text-xs font-mono text-gray-300">
+            <div className="flex items-center gap-2">
+              <Clock className="w-3.5 h-3.5 text-neon-cyan" />
+              <span className="text-neon-cyan font-bold">18:00</span>
+              <span className="text-white font-bold">Open</span>
+            </div>
+            <span className="text-[10px] text-gray-400">18:30 DJ START</span>
+          </div>
+        )}
+
         {filteredArtists.length === 0 ? (
           <div className="text-center py-10 glass-panel rounded-2xl">
             <p className="text-xs text-gray-400">該当するアーティストが見つかりませんでした。</p>
@@ -188,6 +199,12 @@ export default function LineupPage({ artists, onOpenTipModal, onSelectArtist, ac
               onSelectArtist={onSelectArtist}
             />
           ))
+        )}
+
+        {isUpcoming && !searchQuery && EVENT_INFO.timetableNote && (
+          <p className="text-[11px] font-mono text-gray-400 text-center pt-1">
+            {EVENT_INFO.timetableNote}
+          </p>
         )}
 
         {/* Closing / Buffer info slot (past events only) */}

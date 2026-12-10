@@ -9,11 +9,125 @@ export const EVENT_INFO = {
   description: "フリーなバイブスと、ディープな音。そこに現れるクールな庭、7th GARDEN。レジデントが育んだこの「庭」に新たに加わるゲストや、初期ダムタイプを手がける toru yamanaka がコアを稼働させる。DJとギャラリーの境界なく、誰もが等しく、ただそこに佇める庭へ。\nキャッチ：KASSIS. \u300Csignifiant\u300D Release Party / The Last Party of the Year\nKASSIS. は福井行き。ジャケ：sakurai-san（@sakuraikeikaku）／マスタリング：@l.e-m-i。いつも通りみんな自由にスタンスで — タイミングあえば遊びに来てください🏝️",
   entranceFee: "Charge Free",
   hashtag: "#7thGarden #CompuFunk #Vol5 #KASSIS",
+  timetableNote: "※タイムテーブルは目安です。当日の流れにより調整される場合があります。",
   releasePageUrl: "/signifiant/",   // tasks#2 C7469066583 — 葉書QRの飛び先（rewritesより public/signifiant/ が優先）
   releaseReady: false               // KASSIS. 権利確認完了まで true にしない（UIリンク非表示）
 };
 
-export const INITIAL_ARTISTS = [];
+export const INITIAL_ARTISTS = [
+  {
+    id: "v5_artist_1",
+    name: "DUNE",
+    roleLabel: "DJ",
+    genre: "EXPERIMENTAL / SOUNDSCAPE",
+    stage: "MAIN STAGE",
+    time: "18:30 - 19:20",
+    duration: "50m",
+    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80",
+    bio: "【DJ】四半世紀にわたってアンビエントの現場「U.V.」を継続してきた第一人者。深遠なサウンドスケープと立体音響による空間実験を展開。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: { instagram: "dune_uv_official" }
+  },
+  {
+    id: "v5_artist_2",
+    name: "tvvt",
+    roleLabel: "DJ",
+    genre: "DEEP HOUSE / CHILL TECHNO",
+    stage: "MAIN STAGE",
+    time: "19:20 - 20:10",
+    duration: "50m",
+    image: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=600&q=80",
+    bio: "【DJ】映像、サウンドデザイン、DJ、AIなど、ジャンルを横断し続けるクリエイター。7th GARDENのオーガナイズも手掛ける。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: { instagram: "tvvt_7thgarden" }
+  },
+  {
+    id: "v5_artist_3",
+    name: "Keep Afloat",
+    roleLabel: "DJ",
+    genre: "DJ SET",
+    stage: "MAIN STAGE",
+    time: "20:10 - 21:00",
+    duration: "50m",
+    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+    bio: "【DJ】7th GARDEN Vol.5 出演。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: {}
+  },
+  {
+    id: "v5_artist_4",
+    name: "mica",
+    roleLabel: "DJ",
+    genre: "DJ SET",
+    stage: "MAIN STAGE",
+    time: "21:00 - 21:50",
+    duration: "50m",
+    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80",
+    bio: "【DJ】7th GARDEN Vol.5 出演。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: {}
+  },
+  {
+    id: "v5_artist_5",
+    name: "KASSIS.",
+    roleLabel: "DJ / Release",
+    genre: "MINIMAL TECHNO / LEFTFIELD",
+    stage: "MAIN STAGE",
+    time: "21:50 - 22:40",
+    duration: "50m",
+    image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80",
+    bio: "【DJ】MOKSA.名義でも活動する気鋭の女性DJ。今夜は「signifiant」Release Partyとして出演。ミニマルテクノと繊細な音響テクスチャーが織りなす上質なセット。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: { instagram: "kassis_moksa" }
+  },
+  {
+    id: "v5_artist_6",
+    name: "YONE.",
+    roleLabel: "DJ",
+    genre: "DJ SET",
+    stage: "MAIN STAGE",
+    time: "22:40 - 23:30",
+    duration: "50m",
+    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80",
+    bio: "【DJ】7th GARDEN Vol.5 出演。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: {}
+  },
+  {
+    id: "v5_artist_7",
+    name: "B2B",
+    roleLabel: "CLOSING B2B",
+    genre: "BACK TO BACK / CLOSING",
+    stage: "MAIN STAGE",
+    time: "23:30 - 24:00",
+    duration: "30m",
+    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
+    bio: "【CLOSING B2B】7th GARDEN Vol.5（2026年ラストパーティー）を締めくくるクロージングB2Bセッション。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: {}
+  },
+  {
+    id: "v5_artist_8",
+    name: "hiwatashi",
+    roleLabel: "VISUAL",
+    genre: "VISUAL / VJ",
+    stage: "VISUAL",
+    time: "18:00 - 24:00",
+    duration: "ALL NIGHT",
+    image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80",
+    bio: "【VISUAL】7th GARDEN Vol.5 のフロア空間を彩るビジュアル演出を担当。",
+    totalPoints: 0,
+    likesCount: 0,
+    sns: {}
+  }
+];
 
 export const PAST_EVENTS = [
   {

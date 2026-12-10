@@ -97,11 +97,81 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
             onClick={() => setActiveTab("lineup")}
             className="w-full bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan text-white font-extrabold text-xs py-3.5 rounded-xl shadow-neon-pink hover:opacity-95 transition-all flex items-center justify-center gap-1.5"
           >
-            <span>{artists.length > 0 ? "出演者一覧を見る" : "アーカイブを見る（Vol.3 / Vol.2）"}</span>
+            <span>{artists.length > 0 ? "タイムテーブル・出演者一覧を見る" : "アーカイブを見る（Vol.3 / Vol.2）"}</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
+
+      {/* Tonight's Timetable Card */}
+      {artists.length > 0 && (
+        <div className="rounded-3xl glass-panel border border-neon-cyan/40 p-5 shadow-2xl space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Clock className="w-4 h-4 text-neon-cyan" />
+              <h3 className="text-sm font-black text-white font-mono tracking-wider">TIMETABLE — 12/10 (THU)</h3>
+            </div>
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/30">
+              TONIGHT
+            </span>
+          </div>
+
+          <div className="divide-y divide-dark-border/60 rounded-2xl bg-dark-bg/70 border border-dark-border overflow-hidden">
+            <div className="px-3.5 py-2.5 flex items-center justify-between text-xs font-mono text-gray-400">
+              <span className="text-neon-cyan font-bold w-28 shrink-0">18:00</span>
+              <span className="flex-1 font-bold text-gray-300">Open</span>
+            </div>
+            {artists
+              .filter((a) => a.roleLabel !== "VISUAL")
+              .map((artist) => (
+                <button
+                  key={`tt-${artist.id}`}
+                  type="button"
+                  onClick={() => onSelectArtist(artist)}
+                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-white/5 transition-colors group"
+                >
+                  <span className="text-xs font-mono font-bold text-neon-pink w-28 shrink-0">
+                    {artist.time}
+                  </span>
+                  <span className="flex-1 text-sm font-extrabold text-white group-hover:text-neon-cyan transition-colors truncate">
+                    {artist.name}
+                  </span>
+                  {artist.roleLabel && artist.roleLabel !== "DJ" && (
+                    <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-neon-pink/20 text-neon-pink border border-neon-pink/40 shrink-0 ml-2">
+                      {artist.roleLabel}
+                    </span>
+                  )}
+                  <ChevronRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-white shrink-0 ml-1.5" />
+                </button>
+              ))}
+            {artists
+              .filter((a) => a.roleLabel === "VISUAL")
+              .map((visual) => (
+                <button
+                  key={`tt-${visual.id}`}
+                  type="button"
+                  onClick={() => onSelectArtist(visual)}
+                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-left bg-neon-purple/10 hover:bg-neon-purple/20 transition-colors group"
+                >
+                  <span className="text-xs font-mono font-bold text-neon-purple w-28 shrink-0">
+                    Visual
+                  </span>
+                  <span className="flex-1 text-sm font-extrabold text-white group-hover:text-neon-cyan transition-colors truncate">
+                    {visual.name}
+                  </span>
+                  <span className="text-[9px] font-mono text-gray-400 shrink-0 ml-2">ALL NIGHT</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-white shrink-0 ml-1.5" />
+                </button>
+              ))}
+          </div>
+
+          {EVENT_INFO.timetableNote && (
+            <p className="text-[10px] font-mono text-gray-400 text-center">
+              {EVENT_INFO.timetableNote}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Single One-Click Event Support PayPay Banner (hidden while lineup TBD) */}
       {artists.length > 0 && (
@@ -277,9 +347,9 @@ export default function HomePage({ artists, tips, onOpenTipModal, onSelectArtist
               );
             }
 
-            const yamanaka = artists.find((a) => a.id === "artist_yamanaka" || a.name.toLowerCase().includes("yamanaka"));
-            const sen11 = artists.find((a) => a.id === "artist_sen11" || (a.name.includes("Sen 11") && !a.name.includes("Jerry")));
-            const displayList = [yamanaka, sen11].filter(Boolean);
+            const kassis = artists.find((a) => a.name.toLowerCase().includes("kassis"));
+            const dune = artists.find((a) => a.name.toLowerCase().includes("dune"));
+            const displayList = [kassis, dune].filter(Boolean);
             const finalList = displayList.length > 0 ? displayList : artists.slice(0, 2);
 
             return finalList.map((artist) => (
